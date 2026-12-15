@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+
+# Machine-local launcher settings and output
+launcher.json
+game-dir.txt
+/logs/
+/launcher/logs/

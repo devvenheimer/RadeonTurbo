@@ -1,0 +1,27 @@
+[package]
+name = "radeon-turbo-launcher"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Standalone crate so launcher deps never bloat the emulator's Cargo.lock or trigger larp rebuilds.
+[workspace]
+
+[[bin]]
+name = "RadeonTurbo"
+path = "src/main.rs"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = { version = "0.62", features = ["Win32_Graphics_Dxgi"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+codegen-units = 1
