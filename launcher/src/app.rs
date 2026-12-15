@@ -133,6 +133,8 @@ pub struct LauncherApp {
     cfg: LauncherConfig,
     compile: Arc<Mutex<CompileProgress>>,
     toast: Option<(String, bool)>,
+    #[cfg(feature = "bootstrap")]
+    setup: Option<crate::bootstrap::Setup>,
 }
 
 impl LauncherApp {
@@ -146,6 +148,8 @@ impl LauncherApp {
             cfg,
             compile: Arc::new(Mutex::new(CompileProgress::default())),
             toast: None,
+            #[cfg(feature = "bootstrap")]
+            setup: crate::bootstrap::Setup::needed().then(Default::default),
         }
     }
 
@@ -764,6 +768,18 @@ impl LauncherApp {
     }
 
     fn render(&mut self, ctx: &Context) {
+        #[cfg(feature = "bootstrap")]
+        if let Some(setup) = &mut self.setup {
+            if setup.show(ctx, &self.art) {
+                self.status = probe_runtime();
+                self.cfg = LauncherConfig::load(&self.status.root, &self.status.gpu);
+                self.tab = Tab::Settings;
+                self.setup = None;
+                self.toast = Some(("Runtime installed. Choose your game folder to continue.".into(), false));
+                ctx.request_repaint();
+            }
+            return;
+        }
         TopBottomPanel::top("header")
             .frame(Frame::NONE)
             .show(ctx, |ui| self.header(ui));
@@ -919,6 +935,8 @@ mod tests {
             cfg: LauncherConfig::default(),
             compile: Default::default(),
             toast: None,
+            #[cfg(feature = "bootstrap")]
+            setup: None,
         }
     }
 

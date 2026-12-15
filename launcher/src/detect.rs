@@ -39,6 +39,7 @@ pub struct RuntimeStatus {
 }
 
 /// Locate the RadeonTurbo runtime directory containing `bin\Series-S-Renderer\Rat.exe`.
+#[cfg(not(feature = "bootstrap"))]
 pub fn find_runtime_root() -> PathBuf {
     let mut candidates: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
@@ -82,7 +83,10 @@ pub fn count_shader_replacements(root: &Path) -> usize {
 }
 
 pub fn probe_runtime() -> RuntimeStatus {
+    #[cfg(not(feature = "bootstrap"))]
     let root = find_runtime_root();
+    #[cfg(feature = "bootstrap")]
+    let root = crate::bootstrap::root().unwrap_or_default();
     let renderer_dir = root.join("bin").join("Series-S-Renderer");
     let rat_exe = renderer_dir.join("Rat.exe");
     let legacy_exe = renderer_dir.join("larp.exe");

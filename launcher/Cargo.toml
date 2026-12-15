@@ -20,6 +20,14 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 windows = { version = "0.62", features = ["Win32_Graphics_Dxgi"] }
 
+sha2 = { version = "0.10", optional = true }
+tempfile = { version = "3", optional = true }
+ureq = { version = "2.12", default-features = false, features = ["tls"], optional = true }
+zip = { version = "2.6", default-features = false, features = ["deflate"], optional = true }
+
+[features]
+bootstrap = ["dep:sha2", "dep:tempfile", "dep:ureq", "dep:zip"]
+
 [profile.release]
 opt-level = "s"
 lto = "thin"

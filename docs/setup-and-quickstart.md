@@ -4,7 +4,7 @@ Use a packaged Windows runtime and a complete, unpacked copy of your game. The s
 
 ## Check the files
 
-1. Extract the entire [runtime package](releases.md) to a writable folder on an SSD. Keep the renderer and its libraries together.
+1. Choose a [Windows download](releases.md). In the standalone launcher, click **Download & install** to set up `%LOCALAPPDATA%\RadeonTurbo`. For a portable setup, extract the whole ZIP to a new writable folder on an SSD. Keep the renderer and its libraries together.
 
    ```text
    <runtime-folder>\

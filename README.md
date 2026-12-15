@@ -16,8 +16,15 @@ RadeonTurbo is a Rust compatibility layer for running Xbox Series software on Wi
 
 ## Quick start
 
-1. Extract a complete runtime package into its own folder. Keep the directory structure below intact. See [setup and quick start](docs/setup-and-quickstart.md) for details.
-2. Open `RadeonTurbo.exe` and go to **Settings**. Use the native folder picker to select the unpacked game folder containing `game_scarlett_master.exe` and its data files. The launcher detects the GPU through DXGI. You can adjust resolution, scaling, frame cap, streaming budget, and recording workers here.
+**Windows x64 · [Preview 1](https://github.com/devvenheimer/RadeonTurbo/releases/tag/v0.1.0-preview.1)**
+
+| Download | How to use it |
+| --- | --- |
+| [RadeonTurbo.exe](https://github.com/devvenheimer/RadeonTurbo/releases/download/v0.1.0-preview.1/RadeonTurbo.exe) | Open the launcher and select **Download & install**. It verifies the ZIP against a built-in SHA-256 hash and installs to `%LOCALAPPDATA%\RadeonTurbo`. |
+| [Portable ZIP](https://github.com/devvenheimer/RadeonTurbo/releases/download/v0.1.0-preview.1/RadeonTurbo-Windows-x64.zip) | Extract the entire ZIP to a new writable folder on an SSD. The launcher inside works offline. |
+
+1. Choose **one** download above. GitHub’s automatic source archives require a separate build. See [setup and quick start](docs/setup-and-quickstart.md) for details.
+2. In `RadeonTurbo.exe`, go to **Settings**. Use the native folder picker to select the unpacked game folder containing `game_scarlett_master.exe` and its data files. The launcher detects the GPU through DXGI. You can adjust resolution, scaling, frame cap, streaming budget, and recording workers here.
 3. In **Play**, choose **Native AA** for full-resolution 1080p on the tested RX 6600 configuration. **FSR Quality** renders at 720p internally, **Adaptive** varies the render resolution, and **Ray tracing** enables hardware RT. Start the game from this tab.
 4. Press **F9** for performance metrics or **F10** for in-game settings. See [controls and input](docs/controls-and-input.md) for keyboard, mouse, and controller bindings.
 
