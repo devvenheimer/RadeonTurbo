@@ -84,10 +84,10 @@ if ($Scale -eq 'NativeAA') {
     $workers = '8'
     $settings.LARP_SUBRENDER_WORKERS = $workers
 }
-if ($Scale -eq 'NativeAA' -and !$ResidentCompute) {
+if (!$ResidentCompute) {
     $settings.LARP_DEFER_CACHED_COMPUTE = 'history'
 }
-if ($Scale -eq 'NativeAA' -and !$LegacyRoots) {
+if (!$LegacyRoots) {
     $settings.LARP_AMD_DRAWN_ROOTS = '1'
 }
 $options = Join-Path $runtimeRoot 'options.ini'
@@ -132,7 +132,7 @@ $mode = if ($Precompile) { 'Precompile' } elseif ($Preload) { 'Preload' } else {
 $renderer = if ($Scale -eq 'Native') { 'Title 1/1' } else { "FSR $factor" }
 $roots = if ($settings.LARP_AMD_DRAWN_ROOTS) { 'amd-drawn' } else { 'legacy' }
 $compute = if ($settings.LARP_DEFER_CACHED_COMPUTE) { 'history' } else { 'resident' }
-Write-Host "RadeonTurbo | Series S | $mode | 1920x1080 $renderer | Frame generation off | Cap $($settings.LARP_FRAME_RATE) | Stream $target | Roots $roots"
+Write-Host "RadeonTurbo | Series S | $mode | 1920x1080 $renderer | Frame generation off | Cap $($settings.LARP_FRAME_RATE) | Stream $target | Roots $roots | Compute $compute"
 if ($GpuTiming) { Write-Host 'GPU pass timings enabled. Profiling adds overhead.' }
 if ($CheckOnly) {
     $start.Arguments += ' --help'

@@ -96,8 +96,8 @@ The following defaults come from the renderer. The GUI leaves these values uncha
 | `LARP_ONE_QUEUE` | `0` | `1` runs compute submissions on the graphics queue. GUI sets `0`. |
 | `LARP_OPT_RECORD_PRIORITY` | `0` | GUI sets `1` for highest recording priority. `ab` alternates modes for comparison. |
 | `LARP_SUBRENDER_WORKERS` | Build-dependent | GUI requests `8` unless set to auto. `5` keeps the original worker count. Higher values require a supported game build. |
-| `LARP_DEFER_CACHED_COMPUTE` | Resident | `1` defers cached compute pipelines. GUI Native AA sets `history` to defer only those without prior use. |
-| `LARP_AMD_DRAWN_ROOTS` | `0` | GUI Native AA sets `1` to optimize Radeon graphics root signatures using draw history. |
+| `LARP_DEFER_CACHED_COMPUTE` | Resident | `1` defers cached compute pipelines. All GUI presets set `history` to defer only those without prior use. |
+| `LARP_AMD_DRAWN_ROOTS` | `0` | All GUI presets set `1` to optimize Radeon graphics root signatures using draw history. |
 | `LARP_TEX_COMPACT` | `0` | GUI sets `1` to pack pooled textures. |
 | `LARP_TEXTURE_AT_CACHE` | `0` | GUI sets `1` to cache texture lookups per thread. |
 | `LARP_COPY_MEMO` | `0` | GUI sets `1` to reuse shadow copy lookups within a command list. |

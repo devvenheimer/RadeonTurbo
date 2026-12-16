@@ -25,6 +25,6 @@ Run these examples from `<runtime-folder>`. Choose one command per run.
 | `-Precompile` | Runs `Rat.exe precompile --jobs 12` on a catalog from previous runs. No game folder is needed. |
 | `-Preload` | Runs a warm-up through the game executable and exits before gameplay. Use the same scale as for play. |
 | `-GpuTiming` | Enables per-pass GPU timing with additional overhead. |
-| `-LegacyRoots`, `-ResidentCompute` | For Native AA diagnostics, omit the AMD root signature optimization or keep cached compute pipelines resident. |
+| `-LegacyRoots`, `-ResidentCompute` | For diagnostics at any scale, omit the AMD root signature optimization or keep cached compute pipelines resident. |
 
 The script builds its own child environment and clears inherited `LARP_*` values. It reads optional `frame_rate`, `fsr_upscaler_version` and `fsr_fg_version` entries from `options.ini` in the runtime folder. It does not load `launcher.json`. For other overrides, use the [direct CLI](../environment-variables.md).

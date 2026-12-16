@@ -38,10 +38,12 @@ After your first run, use the **Compile** tab to build missing pipelines from th
 
 | Preset | What it configures |
 |---|---|
-| **Native AA** | `1920×1080` output at 100% internal resolution with AMD FSR Native AA, ray tracing off, and the per-ray depth reflection fix on. Also enables drawn-root optimization (`LARP_AMD_DRAWN_ROOTS=1`) and history-based compute deferral (`LARP_DEFER_CACHED_COMPUTE=history`). |
+| **Native AA** | `1920×1080` output at 100% internal resolution with AMD FSR Native AA, ray tracing off, and the per-ray depth reflection fix on. |
 | **FSR Quality** | `1920×1080` output upscaled from `1280×720` (67%) via AMD FSR, ray tracing off, reflection fix on. Best for extra GPU headroom. |
 | **Adaptive** | `1920×1080` output with dynamic FSR scaling (`1280×720` to `1920×1072`) that adjusts based on frame rate, GPU load, and VRAM headroom. |
 | **Ray tracing** | Enables hardware ray tracing (`LARP_NO_RT=0`) while keeping your current resolution and scaling settings (intended for 12 GB+ GPUs). |
+
+All launcher presets use the same startup settings for Play and Precompile. During play, the renderer uses dispatch history to defer unused cached compute pipelines when safe (`LARP_DEFER_CACHED_COMPUTE=history`). On AMD GPUs, it also optimizes graphics root signatures using draw history (`LARP_AMD_DRAWN_ROOTS=1`). Switching FSR scale can still trigger a fresh check of the pipeline cache.
 
 The Play tab also includes shortcuts for **Open game folder**, **Open logs**, and **Close launcher on Play**.
 

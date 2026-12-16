@@ -228,10 +228,10 @@ impl LauncherConfig {
         if self.recording_workers != "auto" {
             env.insert("LARP_SUBRENDER_WORKERS".into(), self.recording_workers.clone());
         }
-        if self.fsr_scale == FsrScale::NativeAA {
-            env.insert("LARP_DEFER_CACHED_COMPUTE".into(), "history".into());
-            env.insert("LARP_AMD_DRAWN_ROOTS".into(), "1".into());
-        }
+        // Scaling should not change compute warm-up or the AMD graphics layout.
+        // The renderer gates these on safe dispatch waits and AMD hardware respectively.
+        env.insert("LARP_DEFER_CACHED_COMPUTE".into(), "history".into());
+        env.insert("LARP_AMD_DRAWN_ROOTS".into(), "1".into());
         if !self.fsr_version.trim().is_empty() && !self.fsr_version.eq_ignore_ascii_case("default") {
             env.insert("LARP_FSR_VERSION".into(), self.fsr_version.trim().to_string());
         }
@@ -284,6 +284,35 @@ mod tests {
         let args = cfg.build_args(false);
         assert!(args.contains(&"--execute".to_string()));
         assert!(args.contains(&"-skipToIIS".to_string()));
+    }
+
+    #[test]
+    fn scaling_preserves_pipeline_settings_for_play_and_precompile() {
+        let root = Path::new("runtime folder");
+        for ray_tracing in [false, true] {
+            for frame_gen in [false, true] {
+                let mut cfg = LauncherConfig {
+                    ray_tracing,
+                    frame_gen,
+                    ..LauncherConfig::default()
+                };
+                let mut expected = cfg.build_env(root, false);
+                assert_eq!(expected["LARP_DEFER_CACHED_COMPUTE"], "history");
+                assert_eq!(expected["LARP_AMD_DRAWN_ROOTS"], "1");
+                for upscaler in [UpscalerMode::Fsr, UpscalerMode::Off] {
+                    cfg.upscaler = upscaler;
+                    for scale in FsrScale::ALL {
+                        cfg.fsr_scale = scale;
+                        expected.insert("LARP_UPSCALER".into(), upscaler.env_value().into());
+                        let factor = if upscaler == UpscalerMode::Off { "1/1" } else { scale.env_value() };
+                        expected.insert("LARP_UPSCALER_SCALE".into(), factor.into());
+                        for precompile in [false, true] {
+                            assert_eq!(cfg.build_env(root, precompile), expected);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     #[test]
