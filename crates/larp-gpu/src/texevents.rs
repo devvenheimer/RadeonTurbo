@@ -5225,6 +5225,55 @@ pub mod mips {
 mod tests {
     use super::*;
 
+    #[test]
+    fn streamed_volume_mips_match_the_source_depth_and_keep_array_layers() {
+        // The upload detiles the original mip into level zero of the
+        // smaller host texture. Every depth slice must have source data.
+        for (dimension, depth) in [(4, 16), (4, 7), (4, 1), (3, 6), (3, 12)] {
+            let mut desc = [0u32; 14];
+            desc[0] = dimension;
+            desc[4] = 64;
+            desc[6] = 32;
+            desc[7] = depth | (7 << 16);
+            desc[8] = 28; // R8G8B8A8_UNORM
+            desc[9] = 1;
+            for first in 0..7 {
+                let shape = handle_shape(&desc, first).expect("streamed texture");
+                let host = crate::resource::placed_host_desc(&shape.desc).expect("host texture");
+                assert_eq!(shape.levels(), (first, first));
+                assert_eq!(u32::from(host.MipLevels), 7 - first);
+                assert_eq!(host.Width, 64 >> first);
+                assert_eq!(host.Height, (32 >> first).max(1));
+                if dimension == 4 {
+                    for mip in first..7 {
+                        let slices = (u32::from(host.DepthOrArraySize) >> (mip - first)).max(1);
+                        assert_eq!(slices, shape.layout().subresource_depth(mip), "depth {depth}, first {first}, mip {mip}");
+                    }
+                } else {
+                    assert_eq!(u32::from(host.DepthOrArraySize), depth);
+                }
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "requires a D3D12 device"]
+    fn streamed_volume_upload_footprints_cover_only_populated_slices() {
+        // RGBA8 volume, 64 x 32 x 16, starting one mip down.
+        let desc = [4, 0, 0, 0, 64, 0, 32, 16 | (7 << 16), 28, 1, 0, 0, 0, 0];
+        let shape = handle_shape(&desc, 1).unwrap();
+        let texture = crate::resource::placed_host_texture(&shape.desc).unwrap();
+        // SAFETY: the texture is alive throughout the query.
+        let host = unsafe { texture.GetDesc() };
+        let upload = shape.footprints(&host).expect("D3D12 upload layout");
+        assert_eq!(upload.parts.len(), 6);
+        for part in &upload.parts {
+            let mip = &shape.layout().mips[part.mip as usize];
+            let f = part.footprint.Footprint;
+            assert_eq!((f.Width, f.Height, f.Depth), (mip.width, mip.height, mip.depth));
+        }
+    }
+
     fn test_shape() -> Arc<Shape> {
         let mut desc = [0u32; 14];
         desc[0] = 3; // Texture2D
